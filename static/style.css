@@ -650,3 +650,231 @@ textarea#messageInput {
         border: 1px solid var(--border);
     }
 }
+
+/* Admission Callback Form Styles */
+.inquiry-container {
+    max-width: 600px;
+    margin: 20px auto;
+    background: radial-gradient(circle at center, rgba(30, 41, 59, 0.25) 0%, rgba(2, 6, 23, 1) 70%);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 0px 40px rgba(0,0,0,0.02);
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.inquiry-header {
+    text-align: center;
+}
+
+.inquiry-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    font-family: 'Cabinet Grotesk', sans-serif;
+    letter-spacing: -0.03em;
+    background: linear-gradient(to bottom, #ffffff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.25rem;
+}
+
+.inquiry-subtitle {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.inquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.form-group select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+}
+
+.form-group select option {
+    background-color: #020617;
+    color: #ffffff;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.03);
+}
+
+.inquiry-submit-btn {
+    background: #ffffff;
+    color: #020617;
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: transform 0.1s ease-in-out, background-color 0.2s;
+}
+
+.inquiry-submit-btn:active {
+    transform: scale(0.97);
+}
+
+.inquiry-submit-btn:hover {
+    background: var(--accent-hover);
+}
+
+.inquiry-submit-btn:disabled {
+    background: #e4e4e7;
+    color: #a1a1aa;
+    cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+    .inquiry-container {
+        margin: 10px 1rem 20px;
+    }
+}
+
+/* Admin Dashboard Styles */
+.admin-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-width: 900px;
+    margin: 0 auto;
+    border-right: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    background: radial-gradient(circle at center, rgba(30, 41, 59, 0.25) 0%, rgba(2, 6, 23, 1) 70%);
+    overflow: hidden;
+}
+
+@media (min-width: 941px) {
+    .admin-container {
+        max-height: calc(100vh - 40px);
+        margin: 20px auto;
+        border-radius: 1rem;
+        border: 1px solid var(--border);
+    }
+}
+
+.admin-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: rgba(2, 6, 23, 0.3);
+}
+
+.tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-btn.active {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.tab-btn:hover:not(.active) {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.01);
+}
+
+.tab-content.hidden {
+    display: none;
+}
+
+.dashboard-header {
+    margin-bottom: 1.5rem;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.01);
+}
+
+.leads-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+}
+
+.leads-table th, .leads-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.leads-table th {
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.leads-table td {
+    color: #ffffff;
+}
+
+.leads-table tr:last-child td {
+    border-bottom: none;
+}
+
+.form-label {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: 0.375rem;
+    display: block;
+}
+
+.form-section-title {
+    font-size: 1rem;
+    font-weight: 800;
+    font-family: 'Cabinet Grotesk', sans-serif;
+    color: #ffffff;
+    margin-top: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+}
+
+.course-config-card {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+

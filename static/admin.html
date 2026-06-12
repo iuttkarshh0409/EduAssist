@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAssist | Admin Dashboard</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Libraries CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Libraries JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <!-- 🌠 Ambient Space Portal Backdrop for the overall Workspace -->
+    <div class="portal-pulse"></div>
+    <svg class="portal-rings" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="46" fill="none" stroke-width="0.3" class="ring-outer" />
+        <circle cx="50" cy="50" r="30" fill="none" stroke-width="0.3" class="ring-inner" />
+    </svg>
+
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="header-left">
+                <div class="avatar">A</div>
+                <div class="header-content">
+                    <div class="header-title-row">
+                        <h1 class="header-title">EduAssist Admin Portal</h1>
+                    </div>
+                    <p class="header-subtitle">Manage inquiries, configuration, and knowledge base</p>
+                </div>
+            </div>
+            <a href="index.html" class="clear-chat-btn" title="Back to Chat" style="text-decoration:none; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:0.8125rem; width:auto; padding:0 1rem; color:var(--text-secondary);">
+                Back to Chat
+            </a>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="admin-tabs">
+            <button id="inquiriesTabBtn" class="tab-btn active">Admission Inquiries</button>
+            <button id="configTabBtn" class="tab-btn">Knowledge Base & Config</button>
+        </div>
+
+        <!-- Admin Content Area -->
+        <main class="chat-area" style="padding:1.5rem; overflow-y:auto;">
+            
+            <!-- Tab 1: Inquiries -->
+            <div id="inquiriesTab" class="tab-content">
+                <div class="dashboard-header" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem;">
+                    <h2 class="inquiry-title" style="margin:0;">Total Inquiries: <span id="totalLeadsCount">0</span></h2>
+                    <button id="exportBtn" class="inquiry-submit-btn" style="width:auto; padding:0.5rem 1.25rem; font-size:0.875rem; border-radius:0.5rem;">Export Leads (CSV)</button>
+                </div>
+                <div class="table-wrapper">
+                    <table class="leads-table">
+                        <thead>
+                            <tr>
+                                <th>Inquiry ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Course</th>
+                                <th>Class</th>
+                                <th>Received At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leadsTableBody">
+                            <tr>
+                                <td colspan="6" style="text-align:center; color:var(--text-secondary);">Loading inquiries...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab 2: Config -->
+            <div id="configTab" class="tab-content hidden">
+                <div class="dashboard-header">
+                    <h2 class="inquiry-title">Configure Institute & Knowledge Base</h2>
+                </div>
+                
+                <form id="configForm" class="inquiry-form" style="max-width:100%; gap:1.25rem;">
+                    <div class="form-section-title">Institute Metadata</div>
+                    <div class="form-group">
+                        <label class="form-label">Institute Logo</label>
+                        <div style="display:flex; gap:1rem; align-items:center;">
+                            <input type="file" id="logoUploadInput" accept="image/*" style="flex:1; padding:0.375rem; border:1px solid var(--border); border-radius:0.75rem; color:var(--text-secondary); background:rgba(255,255,255,0.01);" />
+                            <button type="button" id="uploadLogoBtn" class="inquiry-submit-btn" style="width:auto; padding:0.5rem 1rem; font-size:0.8125rem; border-radius:0.5rem;">Upload Logo</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Institute Name</label>
+                        <input type="text" id="cfgInstituteName" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Contact Email</label>
+                        <input type="email" id="cfgContactEmail" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Contact Phone</label>
+                        <input type="text" id="cfgContactPhone" required />
+                    </div>
+
+                    <div class="form-section-title" style="margin-top:1rem; display:flex; align-items:center; justify-content:space-between;">
+                        <span>Course Knowledge Base</span>
+                        <button type="button" id="addCourseBtn" class="inquiry-submit-btn" style="padding:0.375rem 0.75rem; font-size:0.8125rem; font-weight:600; width:auto; border-radius:0.5rem;">+ Add Course</button>
+                    </div>
+                    
+                    <div id="coursesListContainer" style="display:flex; flex-direction:column; gap:1.25rem;">
+                        <!-- Courses will be dynamically rendered here -->
+                    </div>
+
+                    <button type="submit" class="inquiry-submit-btn" style="margin-top:1.5rem;">Save Configuration</button>
+                </form>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+    <script>
+        AOS.init({ duration: 300, once: true });
+    </script>
+</body>
+</html>

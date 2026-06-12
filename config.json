@@ -1,0 +1,35 @@
+{
+  "institute_name": "EduAssist Coaching Institute",
+  "contact_email": "admissions@eduassist.com",
+  "contact_phone": "+91 99999 88888",
+  "courses": [
+    {
+      "name": "JEE Prep",
+      "description": "Comprehensive prep program for JEE Main & Advanced.",
+      "fees": "INR 95,000",
+      "duration": "1 Year",
+      "eligibility": "Class 11 or 12 Science students"
+    },
+    {
+      "name": "NEET Prep",
+      "description": "Intensive coaching for medical entrance exams.",
+      "fees": "INR 85,000",
+      "duration": "1 Year",
+      "eligibility": "Class 11 or 12 Science students"
+    },
+    {
+      "name": "NIMSET Prep",
+      "description": "Foundational preparation for NIMSET entrance exam.",
+      "fees": "INR 72,000",
+      "duration": "6 Months",
+      "eligibility": "BCA graduates with min 60% marks"
+    },
+    {
+      "name": "CAT Entrance",
+      "description": "Dedicated CAT preparation kit for 12th pass students",
+      "fees": "32500",
+      "duration": "3 Months",
+      "eligibility": "12th Pass"
+    }
+  ]
+}

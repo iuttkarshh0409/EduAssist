@@ -107,7 +107,7 @@ async function sendMessage() {
         });
 
         if (!response.ok) {
-            throw new Error('Failed to communicate with Yashvi.');
+            throw new Error('Failed to communicate with EduAssist.');
         }
 
         const data = await response.json();
@@ -223,3 +223,94 @@ function formatResponse(text) {
 
     return listFormatted.join('\n');
 }
+
+// Callback Form Submission Handler
+const callbackForm = document.getElementById('callbackForm');
+if (callbackForm) {
+    callbackForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('inquiryName').value.trim();
+        const phone = document.getElementById('inquiryPhone').value.trim();
+        const course = document.getElementById('inquiryCourse').value.trim();
+        const current_class = document.getElementById('inquiryClass').value.trim();
+        
+        const submitBtn = callbackForm.querySelector('.inquiry-submit-btn');
+        submitBtn.disabled = true;
+        submitBtn.innerText = 'Requesting...';
+        
+        try {
+            const response = await fetch('/api/leads', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ name, phone, course, current_class })
+            });
+            
+            if (response.ok) {
+                const data = await response.json();
+                Swal.fire({
+                    title: 'Request Sent!',
+                    text: `Your inquiry has been recorded and shared with the admissions team for follow-up.\nInquiry ID: ${data.inquiry_id}`,
+                    icon: 'success',
+                    confirmButtonColor: '#18181b'
+                });
+                callbackForm.reset();
+            } else {
+                throw new Error('Server error');
+            }
+        } catch (error) {
+            Swal.fire({
+                title: 'Error',
+                text: 'Something went wrong. Please try again.',
+                icon: 'error',
+                confirmButtonColor: '#18181b'
+            });
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerText = 'Request Callback';
+        }
+    });
+}
+
+// Dynamically populate course select dropdown from configuration
+async function loadCourseDropdown() {
+    const courseSelect = document.getElementById('inquiryCourse');
+    if (courseSelect) {
+        try {
+            const response = await fetch('/api/config');
+            if (response.ok) {
+                const config = await response.json();
+                if (config && config.courses) {
+                    courseSelect.innerHTML = '<option value="" disabled selected>Select Interested Course</option>';
+                    config.courses.forEach(c => {
+                        const opt = document.createElement('option');
+                        opt.value = c.name;
+                        opt.innerText = c.name;
+                        courseSelect.appendChild(opt);
+                    });
+                }
+            }
+        } catch (err) {
+            console.error("Failed to load course options:", err);
+        }
+    }
+}
+loadCourseDropdown();
+
+// Load Logo to dynamic background coverage
+function loadLogo() {
+    const avatar = document.querySelector('.avatar');
+    if (avatar) {
+        const img = new Image();
+        img.src = '/logo.png';
+        img.onload = () => {
+            avatar.innerHTML = '';
+            avatar.style.backgroundImage = "url('/logo.png?" + new Date().getTime() + "')";
+            avatar.style.backgroundSize = 'cover';
+            avatar.style.backgroundPosition = 'center';
+            avatar.style.border = '1px solid var(--border)';
+        };
+    }
+}
+loadLogo();

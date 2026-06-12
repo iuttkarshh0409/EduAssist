@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AlumAssist | Alumni Career Copilot</title>
+    <title>EduAssist | Admission & Student Inquiry Assistant</title>
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,21 +33,26 @@
         <!-- Header -->
         <header class="chat-header">
             <div class="header-left">
-                <div class="avatar">A</div>
+                <div class="avatar">E</div>
                 <div class="header-content">
                     <div class="header-title-row">
-                        <h1 class="header-title">AlumAssist</h1>
+                        <h1 class="header-title">EduAssist</h1>
                         <span class="status-badge">
                             <span class="status-dot"></span>
                             <span class="status-text">Active now</span>
                         </span>
                     </div>
-                    <p class="header-subtitle">Powered by real alumni thinking</p>
+                    <p class="header-subtitle">Admission & Student Inquiry Assistant</p>
                 </div>
             </div>
-            <button id="clearChatBtn" class="clear-chat-btn" title="Clear Chat">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6"/></svg>
-            </button>
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+                <a href="admin.html" class="clear-chat-btn" title="Admin Portal" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                </a>
+                <button id="clearChatBtn" class="clear-chat-btn" title="Clear Chat">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6"/></svg>
+                </button>
+            </div>
         </header>
 
         <!-- Chat Area -->
@@ -55,25 +60,33 @@
             <!-- Empty State -->
             <div id="emptyState" class="empty-state">
                 <div class="welcome-text" data-aos="fade-down" data-aos-duration="400">
-                    <h2>Stop overthinking. Let's build.</h2>
-                    <p>Direct, practical career advice — no fluff, no confusion, just next steps.</p>
-                    <p class="supporting-text">Built for students who are tired of confusion and want direction.</p>
+                    <h2>Your AI-Powered Admission Assistant</h2>
+                    <p>Answer student queries instantly, guide admissions, and capture leads 24/7.</p>
+                    <p class="supporting-text">Start Asking</p>
                 </div>
                 <div class="suggestion-chips">
-                    <button class="suggestion-chip" onclick="sendSuggestion('How do I get my first internship?')" data-aos="fade-up" data-aos-delay="100">
-                        <span class="chip-text">How do I get my first internship?</span>
+                    <button class="suggestion-chip" onclick="sendSuggestion('What courses do you offer?')" data-aos="fade-up" data-aos-delay="100">
+                        <span class="chip-text">What courses do you offer?</span>
                         <svg class="chip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </button>
-                    <button class="suggestion-chip" onclick="sendSuggestion('I’m confused between AI and Web Dev')" data-aos="fade-up" data-aos-delay="200">
-                        <span class="chip-text">I’m confused between AI and Web Dev</span>
+                    <button class="suggestion-chip" onclick="sendSuggestion('What are the fees?')" data-aos="fade-up" data-aos-delay="200">
+                        <span class="chip-text">What are the fees?</span>
                         <svg class="chip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </button>
-                    <button class="suggestion-chip" onclick="sendSuggestion('What skills should I learn in 2026?')" data-aos="fade-up" data-aos-delay="300">
-                        <span class="chip-text">What skills should I learn in 2026?</span>
+                    <button class="suggestion-chip" onclick="sendSuggestion('How do I take admission?')" data-aos="fade-up" data-aos-delay="300">
+                        <span class="chip-text">How do I take admission?</span>
                         <svg class="chip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </button>
-                    <button class="suggestion-chip" onclick="sendSuggestion('How do I build a strong portfolio?')" data-aos="fade-up" data-aos-delay="400">
-                        <span class="chip-text">How do I build a strong portfolio?</span>
+                    <button class="suggestion-chip" onclick="sendSuggestion('What are the batch timings?')" data-aos="fade-up" data-aos-delay="400">
+                        <span class="chip-text">What are the batch timings?</span>
+                        <svg class="chip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                    <button class="suggestion-chip" onclick="sendSuggestion('Do you offer scholarships?')" data-aos="fade-up" data-aos-delay="500">
+                        <span class="chip-text">Do you offer scholarships?</span>
+                        <svg class="chip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                    <button class="suggestion-chip" onclick="sendSuggestion('Can I speak with a counselor?')" data-aos="fade-up" data-aos-delay="600">
+                        <span class="chip-text">Can I speak with a counselor?</span>
                         <svg class="chip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </button>
                 </div>
@@ -89,14 +102,14 @@
                     <div class="dot"></div>
                     <div class="dot"></div>
                 </div>
-                <span class="loading-text">AlumConnect is thinking...</span>
+                <span class="loading-text">EduAssist is thinking...</span>
             </div>
         </main>
 
         <!-- Input Area -->
         <footer class="chat-footer">
             <div class="input-container">
-                <textarea id="messageInput" placeholder="Ask about career, skills, or internships..." rows="1"></textarea>
+                <textarea id="messageInput" placeholder="Ask about courses, fees, admissions, or batches..." rows="1"></textarea>
                 <button id="sendBtn" class="send-button" disabled>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -106,6 +119,32 @@
             </div>
         </footer>
     </div>
+
+    <!-- 📋 Simple Admission Inquiry Form -->
+    <div class="inquiry-container" data-aos="fade-up" data-aos-delay="300">
+        <div class="inquiry-header">
+            <h3 class="inquiry-title">Admission Inquiry & Callback</h3>
+            <p class="inquiry-subtitle">Request a call from our admissions counselor within 24 hours.</p>
+        </div>
+        <form id="callbackForm" class="inquiry-form">
+            <div class="form-group">
+                <input type="text" id="inquiryName" placeholder="Your Name" required />
+            </div>
+            <div class="form-group">
+                <input type="tel" id="inquiryPhone" placeholder="Phone Number" required />
+            </div>
+            <div class="form-group">
+                <select id="inquiryCourse" required>
+                    <option value="" disabled selected>Select Interested Course</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <input type="text" id="inquiryClass" placeholder="Current Class (e.g. Class 12, Graduate)" required />
+            </div>
+            <button type="submit" class="inquiry-submit-btn">Request Callback</button>
+        </form>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
